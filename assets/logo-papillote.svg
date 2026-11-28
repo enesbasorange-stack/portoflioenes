@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="Papillote, le livre animé">
+  <g transform="translate(4 14)">
+    <path d="M6 34C14 20 26 18 32 27C38 18 50 20 58 34C46 50 18 50 6 34Z" fill="none" stroke="#ff48b0" stroke-width="4.6" stroke-linejoin="round" transform="translate(2.2 1.8)"/>
+    <path d="M6 34C14 20 26 18 32 27C38 18 50 20 58 34C46 50 18 50 6 34Z" fill="#f6f1e7" stroke="#17161a" stroke-width="4.6" stroke-linejoin="round"/>
+    <path d="M32 27v4" stroke="#17161a" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="32" cy="37.5" r="6.8" fill="#17161a"/>
+    <circle cx="29.6" cy="35.2" r="1.9" fill="#f6f1e7"/>
+  </g>
+  <text x="84" y="58" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="52" fill="#ff48b0" transform="translate(1.6 1.2)">papillote</text>
+  <text x="84" y="58" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="52" fill="#17161a">papillote</text>
+  <text x="86" y="82" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="3.2" fill="#17161a">LE LIVRE ANIMÉ</text>
+</svg>

@@ -1,0 +1,112 @@
+/* =====================================================================
+   TOKENS — modifie les couleurs, typos et rythmes du site ici.
+   ===================================================================== */
+:root {
+  /* Papier */
+  --paper: #f3efe7;
+  --paper-2: #e8e2d6;
+  --paper-3: #d9d1c1;
+
+  /* Encres riso. Les encres claires (pink, yellow, green, orange) ne portent
+     jamais de petit texte : on écrit en --ink par-dessus (contraste ≥ 7:1). */
+  --ink: #17161a;
+  --ink-soft: #46434d;     /* texte secondaire sur papier — 7.9:1 */
+  --ink-blue: #3255a4;     /* texte / liens sur papier — 6.3:1 */
+  --ink-pink: #ff48b0;
+  --ink-yellow: #ffe14d;
+  --ink-green: #00a95c;
+  --ink-orange: #ff6c2f;
+
+  /* Rôles */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: var(--ink-soft);
+  --accent: var(--ink-blue);
+  --line: color-mix(in srgb, var(--ink) 18%, transparent);
+  --focus: var(--ink-blue);
+
+  /* Typographies */
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Échelle typographique fluide */
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.2rem);
+  --step-3: clamp(2rem, 1.5rem + 2.4vw, 3.6rem);
+  --step-4: clamp(2.6rem, 1.6rem + 5vw, 6.5rem);
+  --step-hero: clamp(3.6rem, 1rem + 13vw, 15rem);
+
+  /* Espacements */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --space-s: clamp(0.75rem, 0.6rem + 0.5vw, 1rem);
+  --space-m: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --space-l: clamp(2.5rem, 1.8rem + 3vw, 5rem);
+  --space-xl: clamp(4rem, 2.5rem + 7vw, 10rem);
+  --maxw: 1440px;
+  --header-h: 64px;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-med: 320ms;
+  --t-slow: 700ms;
+
+  /* ---------------------------------------------------------------------
+     DESIGN SYSTEM « les outils de l'atelier » (voir docs/DESIGN-SYSTEM.md)
+     --------------------------------------------------------------------- */
+
+  /* Échelle typographique fixe de l'interface (6 tailles, jamais < 12 px) */
+  --fs-label: 0.75rem;                                   /* 12 · étiquettes mono, folio */
+  --fs-small: 0.875rem;                                  /* 14 · texte d'appoint */
+  --fs-body: 1rem;                                       /* 16 · texte courant */
+  --fs-lede: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);   /* 18-21 · chapeau en italique */
+  --fs-title: clamp(2.6rem, 1.9rem + 2vw, 3.8rem);       /* 42-61 · titre de chapitre (serif : plus grand, plus fin) */
+  --fs-display: clamp(3rem, 2rem + 3vw, 5rem);           /* 48-80 · nom sur la couverture */
+
+  /* Espacements : grille de 4 px */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* Formes : du papier coupé, pas des pastilles */
+  --r-paper: 3px;
+  --r-tab: 8px 8px 0 0;
+  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  --target: 44px; /* zone cliquable minimale */
+
+  /* Lumière : la lampe de l'atelier est en haut à gauche, devant le livre
+     (atelier.js, lamp.position = -1.7, 3.5, 1.25). Les ombres de l'interface
+     tombent donc vers la droite et vers le bas, douces, comme celles des cartons. */
+  --shadow-label: 0 1px 1px rgb(18 14 22 / 0.18), 3px 6px 12px -5px rgb(18 14 22 / 0.4);
+  --shadow-paper: 0 1px 1px rgb(18 14 22 / 0.16), 8px 12px 20px -8px rgb(18 14 22 / 0.38), 22px 34px 60px -28px rgb(18 14 22 / 0.55);
+  --shadow-lift: 0 2px 2px rgb(18 14 22 / 0.16), 6px 12px 22px -6px rgb(18 14 22 / 0.45);
+
+  /* Mouvement : les durées de la 3D, partagées avec l'interface */
+  --t-turn: 1250ms;   /* une page qui tourne (director.js) */
+  --t-ink: 1500ms;    /* une passe d'encre sur la feuille de l'atelier (atelier.js) */
+  --ease-page: cubic-bezier(0.45, 0.05, 0.2, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Encre du chapitre en cours : changée à chaque chapitre, en même temps
+     que la feuille de l'atelier (voir book.css, [data-chapter]). */
+  --ch: var(--ink);
+  --on-ch: var(--paper);
+
+  /* Grain papier (SVG feTurbulence, rendu une seule fois). */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  color-scheme: light;
+}
+
+/* L'encre du chapitre s'anime (couleur interpolée) au lieu de sauter. */
+@property --ch { syntax: "<color>"; inherits: true; initial-value: #17161a; }
+
+/* Une variable --c par encre, utilisable via data-ink="blue" etc. */
+[data-ink="blue"]   { --c: var(--ink-blue); --on-c: var(--paper); }
+[data-ink="pink"]   { --c: var(--ink-pink); --on-c: var(--ink); }
+[data-ink="yellow"] { --c: var(--ink-yellow); --on-c: var(--ink); }
+[data-ink="green"]  { --c: var(--ink-green); --on-c: var(--ink); }
+[data-ink="orange"] { --c: var(--ink-orange); --on-c: var(--ink); }
+[data-ink="ink"]    { --c: var(--ink); --on-c: var(--paper); }

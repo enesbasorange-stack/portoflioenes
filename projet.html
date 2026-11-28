@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ouverture du livre…</title>
+  <!-- Il n'y a qu'un site : le livre. Les anciens liens « projet.html?p=… »
+       ouvrent la fiche du projet directement dans le livre. -->
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get("p");
+      location.replace("index.html" + (p ? "#/projet/" + encodeURIComponent(p) : "#/realisations"));
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="index.html">Ouvrir le livre</a></p>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Range ici les images de tes réalisations, un dossier par projet :
+
+  assets/projects/mon-projet/cover.jpg   ← image de couverture (planche + page projet)
+  assets/projects/mon-projet/01.jpg      ← images de la galerie
+  assets/projects/mon-projet/teaser.mp4  ← vidéo éventuelle
+
+Conseils :
+- Format WebP ou JPG, 2000 px de large maximum pour la couverture, 1600 px pour la galerie.
+- Vise moins de 300 Ko par image (squoosh.app est gratuit et parfait pour ça).
+- Pour les vidéos longues, préfère YouTube/Vimeo (type "embed") plutôt qu'un fichier lourd.

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calage · recherche de logo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  body { margin: 0; padding: 32px; background: #f3efe7; color: #17161a; font: 14px/1.4 "Bricolage Grotesque", sans-serif; }
+  h1 { font: 400 40px/1 "Instrument Serif", serif; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .c { background: #fff; padding: 18px; border-radius: 4px; display: grid; gap: 10px; }
+  .big { width: 150px; height: 150px; }
+  .row { display: flex; gap: 14px; align-items: center; }
+  .s32 { width: 32px; height: 32px; } .s16 { width: 16px; height: 16px; }
+  .dark { background: #17161a; padding: 6px; border-radius: 3px; display: inline-flex; gap: 10px; }
+  .label { font: 500 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: #46434d; }
+  b { font-size: 16px; }
+</style>
+</head>
+<body>
+<h1>Calage · six pistes de logo</h1>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- A · La page-C : une feuille posée qui s'enroule en C ; une goutte d'encre tombe dans le creux -->
+    <g id="A">
+      <path d="M50 49H27C12 49 9 31 17 21C24 12 39 12 47 19" fill="none" stroke="#ff48b0" stroke-width="8" stroke-linecap="round" transform="translate(3 2)"/>
+      <path d="M50 49H27C12 49 9 31 17 21C24 12 39 12 47 19" fill="none" stroke="#17161a" stroke-width="8" stroke-linecap="round"/>
+      <path d="M42 28c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z" fill="#3255a4"/>
+    </g>
+    <!-- B · La goutte-livre : une goutte dont le ventre est un livre ouvert -->
+    <g id="B">
+      <path d="M32 6C38 18 51 28 51 40a19 17 0 0 1-38 0C13 28 26 18 32 6z" fill="#ff48b0"/>
+      <path d="M15 42c6-3 12-3 17 1 5-4 11-4 17-1" fill="none" stroke="#17161a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M32 43v12" stroke="#17161a" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <!-- C · Double C calé : deux plaques de C en surimpression -->
+    <g id="C">
+      <path d="M46 20a17 17 0 1 0 0 24" fill="none" stroke="#3255a4" stroke-width="10" stroke-linecap="round" transform="translate(-3 -2)" style="mix-blend-mode:multiply"/>
+      <path d="M46 20a17 17 0 1 0 0 24" fill="none" stroke="#ff48b0" stroke-width="10" stroke-linecap="round" transform="translate(3 2)" style="mix-blend-mode:multiply"/>
+    </g>
+    <!-- D · Le signet : le ruban du livre, percé d'une goutte -->
+    <g id="D">
+      <path d="M22 6h20v52l-10-8-10 8z" fill="#7d1426"/>
+      <path d="M32 18c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z" fill="#f3efe7"/>
+    </g>
+    <!-- E · Le pli : un carré de papier dont un coin se replie (le pop-up) -->
+    <g id="E">
+      <path d="M10 10h44v26L36 54H10z" fill="#17161a"/>
+      <path d="M54 36L36 54V36z" fill="#ff48b0"/>
+    </g>
+    <!-- F · Logotype : « cg » ligaturé, la boucle du g est une goutte -->
+    <g id="F">
+      <text x="6" y="40" font-family="Bricolage Grotesque" font-weight="800" font-size="40" letter-spacing="-3" fill="#17161a">cg</text>
+      <path d="M44 44c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z" fill="#ff48b0"/>
+    </g>
+  </defs>
+</svg>
+<div class="grid" id="grid"></div>
+<script>
+  const notes = {
+    A: ["La page-C", "Une feuille posée qui s'enroule en C : le livre, l'initiale et le geste de tourner la page. Une goutte tombe dans le creux. Deux plaques (rose, noir) décalées."],
+    B: ["La goutte-livre", "Une goutte d'encre dont le ventre est un livre ouvert."],
+    C: ["Double C calé", "Deux C en surimpression riso : le calage littéral."],
+    D: ["Le signet", "Le ruban satin du livre, percé d'une goutte."],
+    E: ["Le pli", "Un carré de papier au coin replié : le pop-up."],
+    F: ["Logotype cg", "Monogramme typographique, la queue du g en goutte."]
+  };
+  const g = document.getElementById("grid");
+  Object.keys(notes).forEach((k) => {
+    const use = (cls) => `<svg class="${cls}" viewBox="0 0 64 64"><use href="#${k}"/></svg>`;
+    g.insertAdjacentHTML("beforeend", `<div class="c"><span class="label">${k}</span><b>${notes[k][0]}</b>${use("big")}<div class="row">${use("s32")}${use("s16")}<span class="dark" style="filter:invert(1) hue-rotate(180deg)">${use("s32")}</span></div><p>${notes[k][1]}</p></div>`);
+  });
+</script>
+</body>
+</html>

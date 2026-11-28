@@ -1,0 +1,44 @@
+/* =====================================================================
+   SHARED — composants de contenu utilisés dans la fiche du livre :
+   étiquettes de compétences, densité d'encre, contact, formulaire « BAT ».
+   (Extrait de l'ancienne feuille de la version lecture, qui n'existe plus.)
+   ===================================================================== */
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag { display: inline-block; padding: 0.3rem 0.7rem; border-radius: var(--r-paper); background: var(--paper-2); font-size: var(--step--1); }
+.skilllist li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; align-items: center; padding-block: 0.9rem; border-top: 1px solid rgba(23,22,26,.15); }
+.skilllist__name { font-weight: 600; }
+.skilllist__lvl { grid-column: 1 / -1; color: var(--ink-soft); }
+.density { display: inline-flex; gap: 6px; }
+.density i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; position: relative; overflow: hidden; }
+.density i.on { background: radial-gradient(circle, var(--ink) 1.6px, transparent 2px) 0 0 / 5px 5px, var(--c); }
+.density--legend i { width: 14px; height: 14px; border-color: currentColor; }
+.density--legend i.on { background: currentColor; }
+.contact__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: var(--space-m); }
+.contact__mail a { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; text-decoration-thickness: 2px; }
+.contact__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-m); }
+.copy-status { min-height: 1.5em; margin-top: 0.5rem; }
+
+/* Le bon à tirer (formulaire) */
+.bat {
+  position: relative; background: var(--paper); color: var(--ink); padding: var(--space-m);
+  transform: rotate(-1deg); box-shadow: 10px 10px 0 var(--ink);
+  --focus: var(--ink-blue);
+}
+.bat::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; background: radial-gradient(circle at 6px -2px, transparent 5px, var(--paper) 5.5px) 0 0 / 12px 8px; }
+.bat__head { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.75rem; margin-bottom: var(--space-m); }
+.field { display: grid; gap: 0.35rem; margin-bottom: 1.25rem; }
+.field label { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+.field input, .field textarea {
+  width: 100%; min-height: 48px; padding: 0.7rem 0.1rem; border: 0; border-bottom: 1.5px solid var(--ink);
+  background: transparent; font-size: var(--step-1); border-radius: 0;
+}
+.field textarea { min-height: 140px; resize: vertical; line-height: 1.4; }
+.field input:focus-visible, .field textarea:focus-visible { outline: none; border-bottom-color: var(--ink-blue); box-shadow: 0 2px 0 var(--ink-blue); }
+.field__hint { font-size: var(--step--1); color: var(--ink-soft); }
+.field__error { font-size: var(--step--1); color: #b3122e; font-weight: 600; min-height: 0; }
+.field.has-error input, .field.has-error textarea { border-bottom-color: #b3122e; }
+.bat__foot { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.bat__status { font-size: var(--step--1); margin: 1rem 0 0; }
+.bat__status[data-state="ok"] { color: #0d6b3d; font-weight: 600; }
+.bat__status[data-state="error"] { color: #b3122e; font-weight: 600; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

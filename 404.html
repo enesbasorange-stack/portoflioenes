@@ -1,0 +1,27 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable — Papillote</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    main { min-height: 100vh; display: grid; align-content: center; gap: var(--space-m); }
+    .big { font-size: clamp(6rem, 2rem + 25vw, 22rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.8; font-variation-settings: "opsz" 96, "wdth" 75; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="mono">Erreur de calage</p>
+    <h1><span class="big printed" data-text="404">404</span><span class="sr-only"> — page introuvable</span></h1>
+    <p class="serif" style="font-size:var(--step-2);max-width:28ch">Cette feuille est sortie de la presse de travers. Elle n'existe pas.</p>
+    <p><a class="btn btn--solid" href="index.html">Retour à l'accueil <span class="arrow" aria-hidden="true">→</span></a></p>
+  </main>
+</body>
+</html>

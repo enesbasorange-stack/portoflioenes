@@ -1,0 +1,192 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Papillote — le livre animé · Portfolio BUT MMI</title>
+  <meta name="description" content="Portfolio d'un étudiant en BUT MMI, à feuilleter : un livre pop-up en 3D imprimé en encres riso, et le petit pays de papier qui l'entoure. Développement web, UI/UX, graphisme, audiovisuel, communication.">
+  <meta name="theme-color" content="#1d1c22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Papillote — le livre animé">
+  <meta property="og:description" content="Un portfolio BUT MMI à feuilleter : un livre pop-up en 3D, imprimé en encres riso.">
+  <meta property="og:image" content="assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    (function (r) {
+      var c = null; try { c = localStorage.getItem('calage-motion'); } catch (e) {}
+      if (c === 'on') r.classList.add('motion-on'); if (c === 'off') r.classList.add('motion-off');
+    })(document.documentElement);
+  </script>
+
+  <!-- Three.js (module ES chargé à la demande par js/book/boot.js) -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/book.css">
+</head>
+<body class="book-page">
+  <a class="skip" href="#panel">Aller au contenu du chapitre</a>
+  <script>
+    /* encre du chapitre posée avant le premier affichage (pas de saut de couleur) */
+    (function () {
+      var ids = ["", "profil", "realisations", "competences", "methode", "contact"];
+      var h = location.hash.replace(/^#\/?/, ""), k = ids.indexOf(h);
+      if (/^projet\//.test(h)) k = 2;
+      document.body.dataset.chapter = k > 0 ? k : 0;
+    })();
+  </script>
+
+  <!-- Chargement : l'œil-livre se dessine, la plaque rose se cale, la pupille tombe -->
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <!-- Le logo se dessine avec le chargement : l'amande (le livre vu par la tranche) se trace,
+           la plaque rose se cale, puis la pupille d'encre tombe dans l'œil (voir docs/IDENTITE.md) -->
+      <div class="loader__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <path class="lm-plate" pathLength="1" d="M6 34C14 20 26 18 32 27C38 18 50 20 58 34C46 50 18 50 6 34Z"/>
+          <path class="lm-ink" pathLength="1" d="M6 34C14 20 26 18 32 27C38 18 50 20 58 34C46 50 18 50 6 34Z"/>
+          <path class="lm-drop" d="M32 30.7a6.8 6.8 0 1 1 0 13.6a6.8 6.8 0 1 1 0-13.6z"/>
+        </svg>
+        <span class="loader__word">papillote</span>
+      </div>
+      <p class="loader__def"><i>n. f.</i> Papier roulé autour d'une mèche pour la boucler. <em>Papilloter</em> : cligner des yeux.</p>
+      <p class="loader__row"><span class="loader__label label" data-loader-step>Préparation des encres</span><span class="loader__count" aria-hidden="true"><span data-loader-num>0</span>%</span></p>
+      <div class="loader__bar" aria-hidden="true"><i></i></div>
+      <div class="loader__enter" hidden data-enter>
+        <button type="button" class="enter enter--sound" data-enter-sound>
+          <span class="enter__drop" aria-hidden="true"></span>Entrer avec le son
+        </button>
+        <button type="button" class="enter" data-enter-silent>Entrer en silence</button>
+        <p class="loader__note">Papier, petites voix et une boîte à musique, tout doux. Réglable à tout moment.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête : trois étiquettes -->
+  <header class="hud-top">
+    <button class="hud-brand" type="button" data-go="0" aria-label="Refermer le livre (couverture)">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="bm-plate" d="M6 34C14 20 26 18 32 27C38 18 50 20 58 34C46 50 18 50 6 34Z"/>
+        <path class="bm-ink" d="M6 34C14 20 26 18 32 27C38 18 50 20 58 34C46 50 18 50 6 34Z"/>
+        <path class="bm-drop" d="M32 30.7a6.8 6.8 0 1 1 0 13.6a6.8 6.8 0 1 1 0-13.6z"/><circle class="bm-glint" cx="29.6" cy="35.2" r="1.9"/>
+      </svg>
+      <span data-bind="fullname">Portfolio</span>
+    </button>
+    <!-- Les pompons : six gestes cachés dans le livre ; chacun encre son pompon -->
+    <button class="hud-marks" type="button" aria-expanded="false" aria-controls="marks" data-marks-btn>
+      <span class="hud-marks__dots" data-marks-dots aria-hidden="true"></span>
+      <span class="hud-marks__n"><span data-marks-n>0</span>/6<span class="sr-only"> pompons encrés : voir les pompons</span></span>
+    </button>
+    <div class="marks paper" id="marks" hidden data-marks>
+      <p class="label marks__title">Les pompons du pays plié</p>
+      <p class="marks__lede">Six habitants, un par chapitre. Chacun reçoit toute son encre quand on trouve le geste caché de son chapitre. Ceux des coins tournent les pages : cliquez-les.</p>
+      <ol class="marks__list" data-marks-list></ol>
+    </div>
+    <div class="hud-actions">
+      <button class="hud-sound" type="button" aria-pressed="false" data-sound-quick>
+        <span class="hud-sound__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sr-only" data-sound-quick-label>Activer le son</span>
+      </button>
+      <button class="hud-btn" type="button" aria-expanded="false" aria-controls="options" data-options-btn>Options</button>
+    </div>
+    <div class="options paper" id="options" hidden>
+      <p class="label options__title">Réglages</p>
+      <button type="button" class="switch" role="switch" aria-checked="true" data-motion-toggle>
+        <span class="switch__name">Animations</span><span class="switch__state" data-state></span><span class="switch__track" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="switch" role="switch" aria-checked="false" data-sound-toggle>
+        <span class="switch__name">Effets sonores</span><span class="switch__state" data-state></span><span class="switch__track" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="switch" role="switch" aria-checked="false" data-amb-toggle>
+        <span class="switch__name">Ambiance</span><span class="switch__state" data-state></span><span class="switch__track" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="switch" role="switch" aria-checked="true" data-quality-toggle>
+        <span class="switch__name">Qualité haute</span><span class="switch__state" data-state></span><span class="switch__track" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- L'écran est une feuille d'impression : repères de coupe aux quatre coins -->
+  <div class="regmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <main class="book-main" id="main">
+    <!-- Scène 3D (décor : tout son contenu existe aussi en HTML dans la fiche) -->
+    <div class="stage" data-stage>
+      <canvas class="stage__canvas" data-canvas aria-label="Livre pop-up en 3D" role="img"></canvas>
+      <div class="stage__hint" data-hint aria-hidden="true"></div>
+      <div class="stage__tip" data-tip aria-hidden="true"></div>
+    </div>
+
+    <!-- La fiche de travail : le contenu réel du chapitre, accessible -->
+    <section class="panel paper cropped" id="panel" tabindex="-1" aria-label="Contenu du chapitre" data-panel data-snap="half">
+      <button class="panel__toggle" type="button" aria-expanded="true" aria-controls="panel-scroll" data-panel-toggle>
+        <span class="panel__grip" aria-hidden="true"></span><span data-panel-toggle-label>Masquer le texte</span>
+      </button>
+      <div class="panel__scroll" id="panel-scroll" data-panel-scroll tabindex="0" role="region" aria-label="Texte du chapitre (défilable)"></div>
+    </section>
+  </main>
+
+  <!-- Intercalaires : navigation entre chapitres -->
+  <nav class="tabs" aria-label="Chapitres du livre">
+    <button class="tabs__arrow" type="button" data-prev aria-label="Chapitre précédent"><span aria-hidden="true">←</span></button>
+    <ol class="tabs__list" data-tabs></ol>
+    <button class="tabs__arrow" type="button" data-next aria-label="Chapitre suivant"><span aria-hidden="true">→</span></button>
+  </nav>
+
+  <!-- Fiche projet : une grande feuille posée sur l'atelier -->
+  <section class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden data-sheet>
+    <div class="sheet-modal__paper paper cropped">
+      <div class="sheet-modal__bar">
+        <button class="btn" type="button" data-sheet-close><span class="arrow" aria-hidden="true">←</span> Retour au livre</button>
+        <button class="link" type="button" data-sheet-share>Copier le lien <span class="arrow" aria-hidden="true">↗</span></button>
+      </div>
+      <article class="proj sheet-modal__content" data-sheet-content></article>
+      <nav class="sheet-modal__nav" aria-label="Autres réalisations" data-sheet-nav></nav>
+    </div>
+  </section>
+  <div class="ink-veil" aria-hidden="true" data-veil></div>
+
+  <p class="sr-only" aria-live="polite" data-announcer></p>
+
+  <!-- Sans WebGL, le même livre « à plat » : la fiche et les intercalaires seuls (voir boot.js). -->
+  <noscript><p class="noscript">Ce livre a besoin de JavaScript pour s'ouvrir.</p></noscript>
+
+  <!-- Données (à modifier) -->
+  <script src="js/data/profile.js"></script>
+  <script src="js/data/projects.js"></script>
+  <script src="js/data/skills.js"></script>
+  <!-- Contenu : fiches projet, affiches, formulaire -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/poster.js"></script>
+  <script src="js/core/project-view.js"></script>
+  <script src="js/sections/contact.js"></script>
+  <!-- Le livre -->
+  <script src="js/book/tween.js"></script>
+  <script src="js/book/sound.js"></script>
+  <script src="js/book/textures.js"></script>
+  <script src="js/book/world.js"></script>
+  <script src="js/book/monde.js"></script>
+  <script src="js/book/atelier.js"></script>
+  <script src="js/book/book.js"></script>
+  <script src="js/book/spreads.js"></script>
+  <script src="js/book/mechanisms.js"></script>
+  <script src="js/book/ui.js"></script>
+  <script src="js/book/pompons.js"></script>
+  <script src="js/book/director.js"></script>
+  <script src="js/book/boot.js"></script>
+  <!-- Recette (tests de non-régression) : inactive sauf avec ?recette dans l'adresse -->
+  <script src="js/dev/recette.js"></script>
+</body>
+</html>
